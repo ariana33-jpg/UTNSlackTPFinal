@@ -1,0 +1,33 @@
+.home-container {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--color-white);
+  color: var(--color-white);
+  font-family: var(--font-main);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Fondo curvo centrado desde arriba */
+.home-bg-quarter-circle {
+  position: absolute;
+  top: -31px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 148%;
+  height: 75%;
+  background-color: var(--color-primary);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .home-bg-quarter-circle {
+    top: -23px;
+    width: 175%;
+    height: 68%;
+  }
+}
