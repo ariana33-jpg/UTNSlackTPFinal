@@ -2,9 +2,9 @@ import { useState, useContext, useEffect } from "react";
 import { WorkspaceContext } from "./WorkspaceContext.jsx";
 import { useWorkspaceList, useCreateWorkspace } from "../../hooks/useWorkspace.js";
 import { UserContext } from "../UserContext/UserContext.jsx";
+import { updateWorkspace, deleteWorkspace } from "../../services/workspaceService.js";
 
 export const WorkspaceProvider = ({ children }) => {
-
     const [currentWorkspace_id, setCurrentWorkspace_id] = useState(null);
     const [currentWorkspaceList, setCurrentWorkspaceList] = useState(null);
     const { userToken } = useContext(UserContext);
@@ -51,16 +51,50 @@ export const WorkspaceProvider = ({ children }) => {
         createWorkspace(name, description, userToken);
     };
 
+    const handleUpdateWorkspace = async (workspace_id, name, description) => {
+        if (!userToken || !workspace_id) return;
+        const res = await updateWorkspace(workspace_id, name, description, userToken);
+        if (res?.data?.workspace) {
+            const updated = res.data.workspace;
+            setCurrentWorkspaceList((prev) =>
+                (prev || []).map((w) =>
+                    w.workspace_id === workspace_id
+                        ? {
+                              ...w,
+                              workspace_name: updated.name,
+                              workspace_description: updated.description
+                          }
+                        : w
+                )
+            );
+            return updated;
+        }
+    };
+
+    const handleDeleteWorkspace = async (workspace_id) => {
+        if (!userToken || !workspace_id) return;
+        await deleteWorkspace(workspace_id, userToken);
+        setCurrentWorkspaceList((prev) =>
+            (prev || []).filter((w) => w.workspace_id !== workspace_id)
+        );
+        if (currentWorkspace_id === workspace_id) {
+            setCurrentWorkspace_id(null);
+        }
+    };
+
     const values = {
         workspace_loading,
         wokspace_error,
         currentWorkspaceList,
+        setCurrentWorkspaceList,
         currentWorkspace_id,
         setCurrentWorkspace_id,
         create_workspace_loading,
         create_workspace_error,
         create_workspace_response,
-        handleCreateWorkspace
+        handleCreateWorkspace,
+        handleUpdateWorkspace,
+        handleDeleteWorkspace,
     };
 
     return (
@@ -69,4 +103,3 @@ export const WorkspaceProvider = ({ children }) => {
         </WorkspaceContext.Provider>
     );
 };
-

@@ -3,6 +3,7 @@ import ServerError from "../helpers/error.helper.js";
 import userRepository from "../repositories/user.repository.js";
 import memberRepository from "../repositories/member.repository.js";
 import channelRepository from "../repositories/channel.repository.js";
+import channelMessageRepository from "../repositories/channelMessage.repository.js";
 import { isValidEmail } from "../helpers/emailHelpers/emailvalidation.helper.js";
 import emailFormater from "../helpers/emailHelpers/emailFormater.helper.js";
 import mailer_transporter from "../config/mailer.config.js";

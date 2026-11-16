@@ -1,0 +1,82 @@
+.profile-modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.profile-avatar-large {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1264a3, #2eb67d);
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-info-block {
+    text-align: center;
+    width: 100%;
+}
+
+.profile-email-badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: #616061;
+    background-color: #f8f8f8;
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid #ebebeb;
+    margin-top: 4px;
+}
+
+.profile-danger-zone {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.profile-logout-btn {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background-color: #ffffff;
+    color: #1d1c1d;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.profile-logout-btn:hover {
+    background-color: #f8f8f8;
+}
+
+.profile-delete-btn {
+    width: 100%;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid rgba(224, 30, 90, 0.3);
+    background-color: #fff;
+    color: #e01e5a;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.profile-delete-btn:hover {
+    background-color: #fdf2f4;
+    border-color: #e01e5a;
+}

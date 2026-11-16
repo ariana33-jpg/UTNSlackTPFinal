@@ -316,4 +316,37 @@ h1, h2, h3 {
   }
 }
 
+/* =========================================================
+   Scrollbars estilo Slack
+   ========================================================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.slack-channel-sidebar-wrapper ::-webkit-scrollbar-thumb,
+.channel-scrollable-body::-webkit-scrollbar-thumb,
+.workspace-navbar-rail::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.slack-channel-sidebar-wrapper ::-webkit-scrollbar-thumb:hover,
+.channel-scrollable-body::-webkit-scrollbar-thumb:hover,
+.workspace-navbar-rail::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
 

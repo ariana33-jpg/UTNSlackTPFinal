@@ -23,7 +23,26 @@ class ChannelService {
 
     async getMessagesByChannelId(channel_id) {
         return await channelMessageRepository.getMessagesByChannelId(channel_id);
+    }
 
+    async updateChannel(channel_id, name, description) {
+        if (!name || !description) {
+            throw new ServerError("El nombre y la descripción del canal son obligatorios.", 400);
+        }
+        const updated = await channelRepository.updateById(channel_id, name, description);
+        if (!updated) {
+            throw new ServerError("Canal no encontrado.", 404);
+        }
+        return updated;
+    }
+
+    async deleteChannel(channel_id) {
+        await channelMessageRepository.deleteAllMessagesByChannelId(channel_id);
+        const deleted = await channelRepository.deleteById(channel_id);
+        if (!deleted) {
+            throw new ServerError("Canal no encontrado.", 404);
+        }
+        return deleted;
     }
 }
 const channelService = new ChannelService();

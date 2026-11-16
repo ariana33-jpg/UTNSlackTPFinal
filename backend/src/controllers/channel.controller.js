@@ -15,6 +15,19 @@ class ChannelControler {
         const messagesChannel = await channelService.getMessagesByChannelId(channel_id);
         return successResponse(res, "Mensajes obtenidos correctamente.", { messagesChannel }, 200);
     }
+
+    async updateChannel(req, res) {
+        const channel_id = req.channel_selected._id;
+        const { name, description } = req.body;
+        const channel = await channelService.updateChannel(channel_id, name, description);
+        return successResponse(res, "Canal actualizado correctamente.", { channel }, 200);
+    }
+
+    async deleteChannel(req, res) {
+        const channel_id = req.channel_selected._id;
+        const result = await channelService.deleteChannel(channel_id);
+        return successResponse(res, "Canal eliminado correctamente.", { result }, 200);
+    }
 }
 
 const channelController = new ChannelControler();

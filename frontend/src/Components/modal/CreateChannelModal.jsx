@@ -3,7 +3,7 @@ import useForm from "../../hooks/useForm.js";
 import { ChannelContext } from "../../Context/ChannelContext/ChannelContext.jsx";
 import { Modal } from "./Modal.jsx";
 
-export const CreateChannelModal = () => {
+export const CreateChannelModal = ({ isOpen: controlledIsOpen, onClose: controlledOnClose }) => {
     const {
         create_channel_loading,
         create_channel_error,
@@ -11,39 +11,65 @@ export const CreateChannelModal = () => {
         handleCreateChannel
     } = useContext(ChannelContext);
 
-    const [showCreateChannelModal, setShowCreateChannelModal] = useState(false);
-    const initial_form = { name: "", description: "" };
-    const { formState, handleChangeInput } = useForm(initial_form);
+    const [internalOpen, setInternalOpen] = useState(false);
+    const isControlled = controlledIsOpen !== undefined;
+    const isModalOpen = isControlled ? controlledIsOpen : internalOpen;
 
-    const handleOpenModal = () => setShowCreateChannelModal(true);
-    const handleCloseModal = () => setShowCreateChannelModal(false);
+    const initial_form = { name: "", description: "" };
+    const { formState, handleChangeInput, resetForm } = useForm(initial_form);
+
+    const handleOpenModal = () => {
+        if (!isControlled) setInternalOpen(true);
+    };
+
+    const handleCloseModal = () => {
+        resetForm();
+        if (isControlled) {
+            if (controlledOnClose) controlledOnClose();
+        } else {
+            setInternalOpen(false);
+        }
+    };
 
     useEffect(() => {
-        if (create_channel_response?.data?.channel) {
+        if (create_channel_response?.data?.channel && isModalOpen) {
             handleCloseModal();
         }
     }, [create_channel_response]);
 
     const onSubmit = (e) => {
         e.preventDefault();
-        handleCreateChannel(formState.name, formState.description);
+        if (!formState.name.trim()) return;
+        // Automatically format channel name lowercase with hyphens like Slack
+        const sanitizedName = formState.name.trim().toLowerCase().replace(/\s+/g, "-");
+        handleCreateChannel(sanitizedName, formState.description);
     };
 
     return (
         <>
-            <button type="button" onClick={handleOpenModal}>
-                + Crear canal
-            </button>
+            {!isControlled && (
+                <button
+                    type="button"
+                    className="channel-add-channel-btn"
+                    onClick={handleOpenModal}
+                >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    <span>Agregar canal</span>
+                </button>
+            )}
 
             <Modal
-                isOpen={showCreateChannelModal}
+                isOpen={isModalOpen}
                 onClose={handleCloseModal}
                 title="Crear un canal"
             >
                 <p className="modal-subtitle">
                     Los canales son el lugar donde tu equipo se comunica. Son más
                     útiles cuando se organizan en torno a un tema, por ejemplo:{" "}
-                    <strong>#marketing</strong>.
+                    <strong>#marketing</strong> o <strong>#entregas-tp</strong>.
                 </p>
 
                 <form className="login-form" onSubmit={onSubmit}>
@@ -91,9 +117,9 @@ export const CreateChannelModal = () => {
                         <button
                             type="submit"
                             className="login-submit-btn"
-                            disabled={create_channel_loading}
+                            disabled={create_channel_loading || !formState.name.trim()}
                         >
-                            {create_channel_loading ? "Creando..." : "Crear"}
+                            {create_channel_loading ? "Creando..." : "Crear canal"}
                         </button>
                     </div>
                 </form>

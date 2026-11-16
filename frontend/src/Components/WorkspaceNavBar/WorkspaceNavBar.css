@@ -1,0 +1,119 @@
+.workspace-navbar-rail {
+    width: 68px;
+    background-color: #270728;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0 16px;
+    gap: 8px;
+    user-select: none;
+    flex-shrink: 0;
+    height: 100%;
+}
+
+.workspace-rail-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.workspace-badge-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e01e5a 0%, #ecb22e 100%);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.2rem;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.workspace-badge-btn:hover {
+    transform: scale(1.05);
+    border-color: #ffffff;
+}
+
+.workspace-rail-divider {
+    width: 36px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.12);
+    margin: 2px 0;
+}
+
+.workspace-rail-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.workspace-rail-item {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.rail-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 54px;
+    height: 52px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rail-action-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.rail-action-btn.active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.rail-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.rail-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 50px;
+}
+
+.workspace-rail-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}

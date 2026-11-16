@@ -18,6 +18,19 @@ class UserService {
         return user;
     }
 
+    async updateUser(userId, updateData) {
+        const user = await userRepository.getById(userId);
+        if (!user) {
+            throw new ServerError("Usuario no encontrado.", 404);
+        }
+        const safeData = {};
+        if (updateData.userName) {
+            safeData.userName = updateData.userName.trim();
+        }
+        const updated = await userRepository.updateById(userId, safeData);
+        return updated;
+    }
+
     async deleteUser(userId) {
         const user = await userRepository.getById(userId);
 

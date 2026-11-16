@@ -9,6 +9,13 @@ class UserController {
         return successResponse(res, "Usuario obtenido correctamente.", { user });
     }
 
+    async updateUser(req, res) {
+        const user_id = req.user.id;
+        const { userName } = req.body;
+        const user = await userService.updateUser(user_id, { userName });
+        return successResponse(res, "Usuario actualizado correctamente.", { user }, 200);
+    }
+
     async deleteUser(req, res) {
         const user_id = req.user.id;
         console.log(user_id);

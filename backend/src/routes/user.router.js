@@ -4,6 +4,7 @@ import userController from '../controllers/user.controller.js';
 const userRouter = express.Router();
 
 userRouter.get('/me', userController.getUserById);
+userRouter.put('/me', userController.updateUser);
 userRouter.delete('/me', userController.deleteUser);
 
 

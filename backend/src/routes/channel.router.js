@@ -10,5 +10,7 @@ channelRouter.use('/:channel_id/messages', channelMiddleware, MessagesChannelRou
 
 channelRouter.post('/', channelController.createChannel);
 channelRouter.get('/:channel_id', channelMiddleware, channelController.getMessagesByChannelId);
+channelRouter.put('/:channel_id', channelMiddleware, channelController.updateChannel);
+channelRouter.delete('/:channel_id', channelMiddleware, channelController.deleteChannel);
 
 export default channelRouter;

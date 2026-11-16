@@ -1,10 +1,12 @@
-import { Link, useSearchParams } from "react-router";
+import { Link, useSearchParams, useNavigate } from "react-router";
 import useForm from "../../hooks/useForm.js";
 import useRequest from "../../hooks/useRequest.js";
 import { changePassword } from "../../services/authService.js";
+import { SlackLogo } from "../../Components/Ui/SlackLogo.jsx";
 import "../LoginScreen/LoginScreen.css";
 
 export const ResetPasswordScreen = () => {
+    const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const token = searchParams.get("token");
 
@@ -34,13 +36,7 @@ export const ResetPasswordScreen = () => {
         <div className="login-page">
             <header className="login-header">
                 <Link to="/" className="login-logo">
-                    <div className="login-logo-icon">
-                        <span className="login-dot login-dot-blue"></span>
-                        <span className="login-dot login-dot-green"></span>
-                        <span className="login-dot login-dot-red"></span>
-                        <span className="login-dot login-dot-yellow"></span>
-                    </div>
-                    <span>slack</span>
+                    <SlackLogo color="black" />
                 </Link>
                 <h1>Restablecer contraseña</h1>
                 <p className="login-subtitle">

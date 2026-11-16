@@ -1,102 +1,160 @@
 .home-mockup {
-  background-color: var(--color-dark-surface);
+  background-color: var(--color-dark-surface, #1a1d21);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 24px 48px rgba(29, 28, 29, 0.25);
-  border: 1px solid rgba(29, 28, 29, 0.12);
+  box-shadow: 0 24px 48px rgba(29, 28, 29, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .mockup-header {
-  background-color: var(--color-header-bg);
-  padding: 12px 16px;
+  background-color: #350d36;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.mockup-traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .mockup-circle {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
 }
 
-.dot-blue { background-color: var(--color-accent-blue); }
-.dot-green { background-color: var(--color-accent-green); }
-.dot-yellow { background-color: var(--color-accent-yellow); }
-.dot-red { background-color: var(--color-accent-red); }
+.dot-red { background-color: #e01e5a; }
+.dot-yellow { background-color: #ecb22e; }
+.dot-green { background-color: #2eb67d; }
+
+.mockup-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 4px 12px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  width: 170px;
+}
 
 .mockup-body {
   display: grid;
-  grid-template-columns: 160px 1fr;
-  min-height: 280px;
+  grid-template-columns: 165px 1fr;
+  min-height: 290px;
 }
 
 .mockup-sidebar {
-  background-color: var(--color-sidebar-bg);
-  padding: 16px 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #3f0e40;
+  padding: 14px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
 }
 
 .mockup-workspace-title {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mockup-chevron {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mockup-section-label {
+  font-size: 0.75rem;
   font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  padding: 0 4px;
 }
 
 .mockup-channel {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.7);
-  padding: 6px 8px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+  padding: 5px 8px;
   border-radius: 4px;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .mockup-channel.active {
-  background-color: var(--color-channel-active);
-  color: var(--color-white);
-  font-weight: 600;
+  background-color: #1164a3;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.mockup-hash {
+  opacity: 0.7;
 }
 
 .mockup-chat {
-  background-color: var(--color-white);
-  color: var(--color-text-main);
-  padding: 20px;
+  background-color: #ffffff;
+  color: #1d1c1d;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .mockup-msg {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
 }
 
 .mockup-avatar {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-white);
-  font-weight: 700;
-  font-size: 0.9rem;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
   flex-shrink: 0;
 }
 
-.mockup-msg-text strong {
-  display: block;
-  font-size: 0.9rem;
+.mockup-msg-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
   margin-bottom: 2px;
 }
 
-.mockup-msg-text span {
-  font-size: 0.88rem;
-  color: var(--color-text-secondary);
+.mockup-msg-meta strong {
+  font-size: 0.86rem;
+  color: #1d1c1d;
+}
+
+.mockup-msg-time {
+  font-size: 0.7rem;
+  color: #8c8c8c;
+}
+
+.mockup-msg-text p {
+  font-size: 0.84rem;
+  color: #454245;
+  margin: 0;
+  line-height: 1.35;
 }
 
 @media (max-width: 900px) {
@@ -117,7 +175,6 @@
   }
 
   .mockup-chat {
-    padding: 16px 12px;
+    padding: 14px 10px;
   }
 }
-

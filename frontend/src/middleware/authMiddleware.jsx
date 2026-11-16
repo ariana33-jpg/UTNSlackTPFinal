@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router";
-import { UserContext } from "../Context/UserContext/UserContext";
+import { UserContext } from "../Context/UserContext/UserContext.jsx";
 import { useContext } from "react";
 
 export const AuthMiddleware = () => {
@@ -8,6 +8,8 @@ export const AuthMiddleware = () => {
     if (userToken) {
         return <Outlet />;
     } else {
-        return <Navigate to="/home" />;
+        return <Navigate to="/login" replace />;
     }
 };
+
+export default AuthMiddleware;

@@ -30,6 +30,38 @@ export async function createWorkspace(name, description, userToken) {
     return response_body;
 }
 
+export async function updateWorkspace(workspace_id, name, description, userToken) {
+    const response_http = await fetch(`${url_backend}/api/workspaces/${workspace_id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${userToken}`,
+        },
+        body: JSON.stringify({ name, description }),
+    });
+
+    const response_body = await response_http.json();
+    if (!response_body.ok) {
+        throw new Error(response_body.message || "Error al actualizar espacio de trabajo.");
+    }
+    return response_body;
+}
+
+export async function deleteWorkspace(workspace_id, userToken) {
+    const response_http = await fetch(`${url_backend}/api/workspaces/${workspace_id}`, {
+        method: "DELETE",
+        headers: {
+            Authorization: `Bearer ${userToken}`,
+        },
+    });
+
+    const response_body = await response_http.json();
+    if (!response_body.ok) {
+        throw new Error(response_body.message || "Error al eliminar espacio de trabajo.");
+    }
+    return response_body;
+}
+
 export async function inviteNewUser(email, token) {
     const response = await fetch(`${url_backend}/api/workspaces/invite-new-user`, {
         method: "POST",
