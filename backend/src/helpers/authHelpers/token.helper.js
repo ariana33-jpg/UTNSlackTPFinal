@@ -3,9 +3,11 @@ import ENVIRONMENT from "../../config/environment.config.js";
 
 class Token {
 
-    createLoginToken(payload) {
-        const auth_token = jwt.sign(payload, ENVIRONMENT.TOKEN_JWT_KEY);
-        return auth_token
+    createLoginToken(payload, expiresIn = "24h") {
+        const auth_token = jwt.sign(payload, ENVIRONMENT.TOKEN_JWT_KEY, {
+            expiresIn
+        });
+        return auth_token;
     }
 
     createVerifyEmailToken(payload, expiresIn) {

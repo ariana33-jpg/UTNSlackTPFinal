@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { WorkspaceContext } from "../../Context/WorkspaceContext/WorkspaceContext.jsx";
 import { CreateWorkspaceModal } from "../modal/CreateWorkspaceModal.jsx";
 import { EditWorkspaceModal } from "../modal/EditWorkspaceModal.jsx";
+import { WorkspaceDetailModal } from "../modal/WorkspaceDetailModal.jsx";
 import "./WorkspaceList.css";
 
 const AVATAR_THEMES = [
@@ -15,6 +16,7 @@ export const WorkspaceList = () => {
     const { wokspace_error, currentWorkspaceList, handleDeleteWorkspace } = useContext(WorkspaceContext);
     const [showCreateWorkspaceModal, setShowCreateWorkspaceModal] = useState(false);
     const [editingWorkspace, setEditingWorkspace] = useState(null);
+    const [detailWorkspace, setDetailWorkspace] = useState(null);
     const [deletingId, setDeletingId] = useState(null);
 
     const confirmDelete = async (workspace) => {
@@ -111,6 +113,21 @@ export const WorkspaceList = () => {
                                         <div className="workspace-item-actions">
                                             <button
                                                 type="button"
+                                                className="ws-action-btn"
+                                                title="Ver detalle del espacio"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setDetailWorkspace(workspace);
+                                                }}
+                                            >
+                                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <circle cx="12" cy="12" r="10" />
+                                                    <line x1="12" y1="16" x2="12" y2="12" />
+                                                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                                                </svg>
+                                            </button>
+                                            <button
+                                                type="button"
                                                 className="ws-action-btn ws-action-btn-edit"
                                                 title="Editar espacio de trabajo"
                                                 onClick={(e) => {
@@ -185,6 +202,14 @@ export const WorkspaceList = () => {
                     isOpen={Boolean(editingWorkspace)}
                     workspace={editingWorkspace}
                     onClose={() => setEditingWorkspace(null)}
+                />
+            )}
+
+            {detailWorkspace && (
+                <WorkspaceDetailModal
+                    isOpen={Boolean(detailWorkspace)}
+                    workspace={detailWorkspace}
+                    onClose={() => setDetailWorkspace(null)}
                 />
             )}
         </div>

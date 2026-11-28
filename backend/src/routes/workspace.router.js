@@ -4,53 +4,75 @@ import channelRouter from './channel.router.js';
 import workSpaceMiddleware from '../middlewares/workSpace.middleware.js';
 import memberRouter from './member.router.js';
 import authMiddleware from '../middlewares/auth.middleware.js';
+import validateInput from '../middlewares/validateInput.middleware.js';
 
 const workspaceRouter = express.Router();
 
 // Channels sub-router
-workspaceRouter.use('/:workspace_id/channels',
+workspaceRouter.use(
+    '/:workspace_id/channels',
     authMiddleware,
     workSpaceMiddleware(['owner', 'admin', 'user']),
-    channelRouter);
+    channelRouter
+);
 
-//members sub-router
-workspaceRouter.use('/:workspace_id/members',
-    memberRouter);
+// Members sub-router
+workspaceRouter.use('/:workspace_id/members', memberRouter);
 
-
-workspaceRouter.get('/',
+// Listar workspaces del usuario
+workspaceRouter.get(
+    '/',
     authMiddleware,
-    workspaceController.getWorkspacesByUserId);
+    workspaceController.getWorkspacesByUserId
+);
 
-workspaceRouter.post('/',
+// Crear workspace
+workspaceRouter.post(
+    '/',
     authMiddleware,
-    workspaceController.createWorkspace);
+    validateInput({
+        name: { required: true, minLength: 2, maxLength: 50 },
+        description: { required: true, maxLength: 300 }
+    }),
+    workspaceController.createWorkspace
+);
 
-//solo ownwer
-workspaceRouter.delete('/:workspace_id',
+// Solo owner puede eliminar workspace
+workspaceRouter.delete(
+    '/:workspace_id',
     authMiddleware,
     workSpaceMiddleware(['owner']),
-    workspaceController.deleteWorkspaceById);
+    workspaceController.deleteWorkspaceById
+);
 
-//solo ownwer y admin
-workspaceRouter.put('/:workspace_id',
+// Solo owner y admin pueden actualizar workspace
+workspaceRouter.put(
+    '/:workspace_id',
     authMiddleware,
     workSpaceMiddleware(['owner', 'admin']),
-    workspaceController.updateWorkspaceById);
+    validateInput({
+        name: { required: true, minLength: 2, maxLength: 50 },
+        description: { required: true, maxLength: 300 }
+    }),
+    workspaceController.updateWorkspaceById
+);
 
-workspaceRouter.get('/:workspace_id',
+// Canales del workspace
+workspaceRouter.get(
+    '/:workspace_id',
     authMiddleware,
     workSpaceMiddleware(['owner', 'admin', 'user']),
-    workspaceController.getChannelsByWorkspaceId);
+    workspaceController.getChannelsByWorkspaceId
+);
 
-//invitar a nuevos usuarios
-
-workspaceRouter.post('/invite-new-user',
+// Invitar a nuevos usuarios
+workspaceRouter.post(
+    '/invite-new-user',
     authMiddleware,
-    workspaceController.inviteNewUser);
-
-
-
-
+    validateInput({
+        email: { required: true, isEmail: true }
+    }),
+    workspaceController.inviteNewUser
+);
 
 export default workspaceRouter;
