@@ -4,7 +4,7 @@ import { hashPassword, compareHash } from "../helpers/authHelpers/bcrypt.helper.
 import { isValidEmail } from "../helpers/emailHelpers/emailvalidation.helper.js";
 import tokenHelper from "../helpers/authHelpers/token.helper.js";
 import emailFormater from "../helpers/emailHelpers/emailFormater.helper.js";
-import mailer_transporter from "../config/mailer.config.js";
+import mailer_transporter, { safeSendMail } from "../config/mailer.config.js";
 import ENVIRONMENT from "../config/environment.config.js"
 
 class AuthService {
@@ -45,7 +45,12 @@ class AuthService {
             "verifyEmail",
 
         );
-        await mailer_transporter.sendMail(verifyEmail);
+        const mailResult = await safeSendMail(verifyEmail, 4000);
+        if (!mailResult.success) {
+            console.log(`[VERIFICACIÓN] Enlace directo de activación para ${user.email}: ${ENVIRONMENT.URL_FRONTEND}/auth/verify-email/${verify_email_token}`);
+            // Si el hosting en la nube (Render Free) bloquea puertos SMTP (465/587), auto-verificamos la cuenta para permitir login inmediato
+            await userRepository.updateById(user._id, { emailVerified: true });
+        }
         return user;
     }
 

@@ -17,7 +17,7 @@ async function emailFormater(userName = null, email, token = null, subject, emai
     });
     return {
         to: email,
-        from: process.env.EMAIL_USER,
+        from: ENVIRONMENT.EMAIL_USER,
         subject: subject,
         html: emailContent
     }
