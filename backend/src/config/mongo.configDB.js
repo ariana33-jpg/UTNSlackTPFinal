@@ -3,11 +3,13 @@ import mongoose from "mongoose";
 import dns from "node:dns";
 import ENVIRONMENT from "./environment.config.js";
 
-// Usar DNS públicos para resolver registros SRV de MongoDB Atlas y evitar el error ECONNREFUSED de routers locales
-try {
-    dns.setServers(["8.8.8.8", "1.1.1.1"]);
-} catch (error) {
-    console.warn("No se pudo configurar DNS alternativo:", error.message);
+// Solo forzar DNS en desarrollo local (en Render/producción se debe usar el DNS nativo del contenedor)
+if (!process.env.RENDER && process.env.NODE_ENV !== "production") {
+    try {
+        dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    } catch (error) {
+        console.warn("No se pudo configurar DNS alternativo:", error.message);
+    }
 }
 
 let connectionPromise = null;
