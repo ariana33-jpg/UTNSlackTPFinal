@@ -40,7 +40,7 @@ export const CreateChannelModal = ({ isOpen: controlledIsOpen, onClose: controll
     const onSubmit = (e) => {
         e.preventDefault();
         if (!formState.name.trim()) return;
-        // Automatically format channel name lowercase with hyphens like Slack
+        // Formatear automáticamente el nombre del canal en minúsculas y con guiones como en Slack
         const sanitizedName = formState.name.trim().toLowerCase().replace(/\s+/g, "-");
         handleCreateChannel(sanitizedName, formState.description);
     };

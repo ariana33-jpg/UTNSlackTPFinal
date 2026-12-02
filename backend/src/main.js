@@ -12,7 +12,7 @@ import memberRouter from "./routes/member.router.js";
 import authMiddleware from "./middlewares/auth.middleware.js";
 import cors from 'cors';
 import connectMongoDBMiddleware from "./middlewares/connectMongoDB.middleware.js";
-// 1. Connect to the database
+// 1. Conectar a la base de datos
 connectMongoDB().catch((err) => {
   console.error("Error en conexión inicial a MongoDB:", err.message);
 });
@@ -23,34 +23,34 @@ app.use(connectMongoDBMiddleware)
 app.use(cors());
 app.use(express.json());
 
-// Middleware to catch JSON format errors (SyntaxError)
+// Middleware para capturar errores de formato JSON (SyntaxError)
 app.use(jsonErrorHandler);
 
-// Healthcheck endpoint
+// Endpoint de verificación de estado del servidor
 app.get("/api/status", (req, res) => {
   return successResponse(res, "Express Server OK!");
 });
 
-// Authentication endpoints
+// Endpoints de autenticación
 app.use("/api/auth", authRouter);
 
-// User endpoints
+// Endpoints de usuarios
 app.use("/api/users", authMiddleware, userRouter);
 
-// Workspaces (includes channels sub-router)
+// Espacios de trabajo (incluye sub-router de canales)
 app.use('/api/workspaces', workspaceRouter);
 
 
 
-// Direct messages
+// Mensajes directos
 app.use('/api/directMessages', authMiddleware, directMessageRouter);
-// Members
+// Miembros
 app.use('/api/members', authMiddleware, memberRouter);
 
-// Centralized error handler
+// Manejador centralizado de errores
 app.use(errorHandler);
 
-// Start server (solo en local o servidores tradicionales como Render; Vercel usa el export default)
+// Iniciar servidor (solo en local o servidores tradicionales como Render; Vercel usa el export default)
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`Server listening on port http://localhost:${PORT}`);

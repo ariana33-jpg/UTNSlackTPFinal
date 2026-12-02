@@ -8,7 +8,7 @@ import validateInput from '../middlewares/validateInput.middleware.js';
 
 const workspaceRouter = express.Router();
 
-// Channels sub-router
+// Sub-router de canales
 workspaceRouter.use(
     '/:workspace_id/channels',
     authMiddleware,
@@ -16,7 +16,7 @@ workspaceRouter.use(
     channelRouter
 );
 
-// Members sub-router
+// Sub-router de miembros
 workspaceRouter.use('/:workspace_id/members', memberRouter);
 
 // Listar workspaces del usuario

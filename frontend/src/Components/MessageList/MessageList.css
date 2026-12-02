@@ -8,7 +8,7 @@
 }
 
 /* =========================================================
-   Channel Header
+   Encabezado del canal
    ========================================================= */
 .chat-header {
     height: 54px;
@@ -122,7 +122,7 @@
 }
 
 /* =========================================================
-   Messages Feed (Scrollable)
+   Lista de mensajes (con scroll)
    ========================================================= */
 .chat-messages-feed {
     flex: 1;
@@ -168,7 +168,7 @@
     max-width: 600px;
 }
 
-/* Message Item */
+/* Elemento de mensaje */
 .chat-message-item {
     display: flex;
     gap: 12px;
@@ -338,7 +338,7 @@
 }
 
 /* =========================================================
-   Composer / Message Input
+   Compositor / Caja de entrada de mensajes
    ========================================================= */
 .chat-composer-container {
     padding: 0 20px 20px;
