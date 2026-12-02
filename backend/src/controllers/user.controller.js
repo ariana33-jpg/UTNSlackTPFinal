@@ -18,7 +18,6 @@ class UserController {
 
     async deleteUser(req, res) {
         const user_id = req.user.id;
-        console.log(user_id);
         const user = await userService.deleteUser(user_id);
         return successResponse(res, "Usuario eliminado correctamente.", { user });
     }

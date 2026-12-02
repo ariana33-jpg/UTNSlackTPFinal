@@ -3,6 +3,7 @@ import memberController from '../controllers/member.controller.js';
 import workSpaceMiddleware from '../middlewares/workSpace.middleware.js';
 import memberMiddleware from '../middlewares/member.middleware.js';
 import authMiddleware from '../middlewares/auth.middleware.js';
+import validateInput from '../middlewares/validateInput.middleware.js';
 
 const memberRouter = express.Router({ mergeParams: true });
 
@@ -21,6 +22,9 @@ memberRouter.delete('/:member_id',
 memberRouter.post('/invite',
     authMiddleware,
     workSpaceMiddleware(['owner', 'admin']),
+    validateInput({
+        email: { required: true, isEmail: true }
+    }),
     memberController.inviteMember);
 
 memberRouter.get('/accept-invite/:invitation_token',

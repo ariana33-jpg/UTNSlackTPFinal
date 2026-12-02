@@ -212,9 +212,12 @@ export const MessageList = () => {
                 {/* Lista de mensajes */}
                 {currentMessagesList && currentMessagesList.length > 0 && (
                     currentMessagesList.map((msg) => {
+                        const msgUserId = typeof msg.id_user === "object" ? msg.id_user?._id : msg.id_user;
+                        const isOwnMessage = Boolean(currentUser?._id && msgUserId && msgUserId === currentUser._id);
                         const author =
                             msg.id_user?.userName ||
                             msg.id_user?.name ||
+                            (isOwnMessage ? currentUser?.userName : null) ||
                             msg.author ||
                             "Usuario";
                         const initial = author.charAt(0).toUpperCase();
@@ -278,8 +281,8 @@ export const MessageList = () => {
                                     )}
                                 </div>
 
-                                {/* Acciones al pasar el mouse por el mensaje */}
-                                {!isEditing && (
+                                {/* Acciones al pasar el mouse por el mensaje (solo para el autor) */}
+                                {!isEditing && isOwnMessage && (
                                     <div className="chat-msg-actions-bar">
                                         <button
                                             type="button"
