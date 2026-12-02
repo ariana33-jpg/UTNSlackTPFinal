@@ -13,11 +13,11 @@ import authMiddleware from "./middlewares/auth.middleware.js";
 import cors from 'cors';
 import connectMongoDBMiddleware from "./middlewares/connectMongoDB.middleware.js";
 // 1. Connect to the database
-connectMongoDB();
+connectMongoDB().catch((err) => {
+  console.error("Error en conexión inicial a MongoDB:", err.message);
+});
 
-
-
-const PORT = ENVIRONMENT.PORT;
+const PORT = ENVIRONMENT.PORT || 3000;
 const app = express();
 app.use(connectMongoDBMiddleware)
 app.use(cors());
@@ -50,10 +50,12 @@ app.use('/api/members', authMiddleware, memberRouter);
 // Centralized error handler
 app.use(errorHandler);
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server listening on port http://localhost:${PORT}`);
-});
+// Start server (solo en local o servidores tradicionales como Render; Vercel usa el export default)
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server listening on port http://localhost:${PORT}`);
+  });
+}
 
 export default app;
 

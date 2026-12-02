@@ -45,10 +45,14 @@ class AuthService {
             "verifyEmail",
 
         );
-        const mailResult = await safeSendMail(verifyEmail, 4000);
+        const mailResult = await safeSendMail(verifyEmail, 8000);
         if (!mailResult.success) {
-            console.log(`[VERIFICACIÓN] Enlace directo de activación para ${user.email}: ${ENVIRONMENT.URL_FRONTEND}/auth/verify-email/${verify_email_token}`);
-            // Si el hosting en la nube (Render Free) bloquea puertos SMTP (465/587), auto-verificamos la cuenta para permitir login inmediato
+            const urlBase = (ENVIRONMENT.URL_FRONTEND || "").replace(/\/+$/, "");
+            console.log(`[VERIFICACIÓN] Enlace directo de activación para ${user.email}: ${urlBase}/auth/verify-email/${verify_email_token}`);
+            if (ENVIRONMENT.EMAIL_WEBHOOK_URL || ENVIRONMENT.BREVO_API_KEY) {
+                throw new ServerError("El usuario se registró, pero no se pudo enviar el correo de verificación. Revisa la configuración de correo en el servidor.", 500);
+            }
+            // Si el hosting en la nube (Render Free) bloquea puertos SMTP (465/587) y aún no hay API HTTPS configurada, auto-verificamos la cuenta para permitir login inmediato
             await userRepository.updateById(user._id, { emailVerified: true });
         }
         return user;
